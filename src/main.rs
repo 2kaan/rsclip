@@ -11,7 +11,7 @@
 //! - [`platform`] — Win32 glue: RuneLite window discovery, global hotkeys.
 //! - [`ui`] — the egui-based GUI.
 //!
-//! See the project README for build instructions and an architecture overview.
+//! See the project README for build instructions.
 
 #![windows_subsystem = "windows"]
 #![warn(missing_docs, rust_2018_idioms)]
