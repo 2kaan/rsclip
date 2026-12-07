@@ -100,7 +100,7 @@ mod imp {
                 warn!("metrics: cannot create {}: {e}", dir.display());
                 return None;
             }
-            let stamp = chrono::Local::now().format("%Y%m%d_%H%M%S").to_string();
+            let stamp = crate::utils::local_timestamp();
             let csv_path = dir.join(format!("run-{stamp}.csv"));
             let summary_path = dir.join(format!("run-{stamp}.txt"));
 

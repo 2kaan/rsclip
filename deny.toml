@@ -6,11 +6,8 @@
 targets = ["x86_64-pc-windows-msvc"]
 
 [advisories]
-ignore = [
-    # `paste` is unmaintained, no fixed release exists. Pulled in by
-    # accesskit_windows via eframe 0.31; goes away with the eframe upgrade.
-    { id = "RUSTSEC-2024-0436", reason = "transitive via eframe 0.31; no fix available" },
-    # `ttf-parser` is unmaintained, no fixed release exists. Used by egui's
-    # font rendering for the bundled fonts only (no untrusted input).
-    { id = "RUSTSEC-2026-0192", reason = "transitive via eframe 0.31; parses bundled fonts only" },
-]
+# Fail on unmaintained crates we depend on directly. Unmaintained crates
+# deeper in the tree (paste, ttf-parser via eframe 0.31) have no fixed release
+# and can only go away with an eframe upgrade. Set explicitly so local and CI
+# cargo-deny versions agree.
+unmaintained = "workspace"

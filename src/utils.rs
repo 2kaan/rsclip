@@ -2,8 +2,8 @@
 //! between the GUI and the backend.
 
 use anyhow::Result;
-use chrono::Local;
 use std::path::{Path, PathBuf};
+use windows::Win32::System::SystemInformation::GetLocalTime;
 
 /// Default rolling-buffer length, in seconds.
 pub const DEFAULT_BUFFER_SECONDS: u32 = 30;
@@ -25,8 +25,24 @@ pub fn default_clips_dir() -> String {
 /// Build a timestamped clip filename (`RSClip_YYYYMMDD_HHMMSS.mp4`) using
 /// the local clock.
 pub fn clip_filename() -> String {
-    let now = Local::now();
-    now.format("RSClip_%Y%m%d_%H%M%S.mp4").to_string()
+    format!("RSClip_{}.mp4", local_timestamp())
+}
+
+/// Local time as `YYYYMMDD_HHMMSS`, for file names.
+pub fn local_timestamp() -> String {
+    // SAFETY: GetLocalTime has no preconditions and only writes its result.
+    let t = unsafe { GetLocalTime() };
+    format!(
+        "{:04}{:02}{:02}_{:02}{:02}{:02}",
+        t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond
+    )
+}
+
+/// Local time of day as `HH:MM:SS`, for log lines.
+pub fn local_time_of_day() -> String {
+    // SAFETY: as in `local_timestamp`.
+    let t = unsafe { GetLocalTime() };
+    format!("{:02}:{:02}:{:02}", t.wHour, t.wMinute, t.wSecond)
 }
 
 /// Path for a new clip in `dir` that does not overwrite an existing file.

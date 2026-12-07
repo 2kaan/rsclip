@@ -71,7 +71,7 @@ impl log::Log for GuiLogger {
         let entry = LogEntry {
             level: record.level(),
             message: format!("{}", record.args()),
-            timestamp: chrono::Local::now().format("%H:%M:%S").to_string(),
+            timestamp: crate::utils::local_time_of_day(),
         };
         let mut lines = self.lines.lock();
         if lines.len() >= MAX_LOG_LINES {
